@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de recuperação — pós-treino</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --asfalto: #1C1B18;
+    --asfalto-2: #26241F;
+    --cerrado: #C2491D;
+    --cerrado-2: #E0693A;
+    --ouro: #D9A441;
+    --ceu: #4C86A6;
+    --creme: #F3EEE3;
+    --creme-suave: #C9C4B6;
+    --linha: #3A382F;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background: var(--asfalto);
+    color: var(--creme);
+    font-family: 'Inter', sans-serif;
+    display:flex;
+    justify-content:center;
+    padding: 32px 16px;
+  }
+  .card{
+    width:100%;
+    max-width: 480px;
+  }
+  .eyebrow{
+    font-family:'Barlow Condensed', sans-serif;
+    font-weight:600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: var(--cerrado-2);
+    margin: 0 0 4px;
+  }
+  h1{
+    font-family:'Barlow Condensed', sans-serif;
+    font-weight:700;
+    font-size: 32px;
+    line-height: 1.05;
+    margin: 0 0 6px;
+    color: var(--creme);
+  }
+  .sub{
+    font-size: 14px;
+    color: var(--creme-suave);
+    margin: 0 0 28px;
+    line-height:1.5;
+  }
+  label{
+    display:block;
+    font-family:'Barlow Condensed', sans-serif;
+    font-size:14px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    color: var(--creme-suave);
+    margin-bottom: 8px;
+  }
+  .peso-row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background: var(--asfalto-2);
+    border: 1px solid var(--linha);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 20px;
+  }
+  .peso-row input[type="number"]{
+    flex:1;
+    background:none;
+    border:none;
+    outline:none;
+    color: var(--creme);
+    font-family:'Space Mono', monospace;
+    font-size: 22px;
+    font-weight:700;
+    width: 100%;
+  }
+  .peso-row span{
+    font-family:'Space Mono', monospace;
+    font-size: 14px;
+    color: var(--creme-suave);
+  }
+  .slider-block{
+    margin-bottom: 28px;
+  }
+  .slider-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom: 10px;
+  }
+  .slider-head .val{
+    font-family:'Space Mono', monospace;
+    font-size: 15px;
+    color: var(--ouro);
+  }
+  input[type="range"]{
+    -webkit-appearance:none;
+    width:100%;
+    height: 4px;
+    background: var(--linha);
+    border-radius: 2px;
+    outline:none;
+  }
+  input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--cerrado);
+    border: 2px solid var(--creme);
+    cursor:pointer;
+    margin-top:-7px;
+  }
+  input[type="range"]::-moz-range-thumb{
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--cerrado);
+    border: 2px solid var(--creme);
+    cursor:pointer;
+  }
+  .scale{
+    display:flex;
+    justify-content:space-between;
+    font-size:11px;
+    color: var(--creme-suave);
+    margin-top:6px;
+  }
+  .readout{
+    border: 1px solid var(--linha);
+    border-radius: 12px;
+    background: var(--asfalto-2);
+    padding: 20px;
+    position:relative;
+    overflow:hidden;
+  }
+  .readout::before{
+    content:"";
+    position:absolute;
+    left:0; top:0; bottom:0;
+    width:4px;
+    background: linear-gradient(180deg, var(--cerrado), var(--ouro));
+  }
+  .macro-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding: 12px 0;
+  }
+  .macro-row + .macro-row{
+    border-top: 1px solid var(--linha);
+  }
+  .macro-name{
+    font-family:'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    letter-spacing:0.04em;
+    text-transform: uppercase;
+    color: var(--creme-suave);
+  }
+  .macro-name small{
+    display:block;
+    font-family:'Space Mono', monospace;
+    text-transform:none;
+    letter-spacing:0;
+    font-size: 11px;
+    color: var(--creme-suave);
+    margin-top: 2px;
+    opacity:0.7;
+  }
+  .macro-val{
+    font-family:'Space Mono', monospace;
+    font-weight:700;
+    font-size: 30px;
+  }
+  .macro-val span{
+    font-size: 14px;
+    font-weight:400;
+    color: var(--creme-suave);
+  }
+  .carbo{ color: var(--ouro); }
+  .prot{ color: var(--ceu); }
+  .total-row{
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--linha);
+    display:flex;
+    justify-content:space-between;
+    font-family:'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--creme-suave);
+  }
+  .note{
+    margin-top: 18px;
+    font-size: 12px;
+    line-height:1.6;
+    color: var(--creme-suave);
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <p class="eyebrow">Ciclismo — Brasília</p>
+  <h1>Recuperação pós-treino</h1>
+  <p class="sub">Informe seu peso e ajuste a intensidade do treino para ver quanto consumir de carboidrato e proteína na janela pós-treino, na proporção 3:1.</p>
+
+  <label for="peso">Peso corporal</label>
+  <div class="peso-row">
+    <input type="number" id="peso" value="70" min="30" max="150" step="0.5">
+    <span>kg</span>
+  </div>
+
+  <div class="slider-block">
+    <div class="slider-head">
+      <label style="margin:0;">Intensidade / carga total</label>
+      <span class="val" id="gkg-val">1.25 g/kg</span>
+    </div>
+    <input type="range" id="gkg" min="1.0" max="1.5" step="0.05" value="1.25">
+    <div class="scale"><span>1.0 (leve)</span><span>1.5 (forte)</span></div>
+  </div>
+
+  <div class="readout">
+    <div class="macro-row">
+      <div class="macro-name">Carboidrato<small>3 partes</small></div>
+      <div class="macro-val carbo" id="carbo-val">0<span> g</span></div>
+    </div>
+    <div class="macro-row">
+      <div class="macro-name">Proteína<small>1 parte</small></div>
+      <div class="macro-val prot" id="prot-val">0<span> g</span></div>
+    </div>
+    <div class="total-row">
+      <span id="total-g">total: 0 g/kg</span>
+      <span id="total-kcal">≈ 0 kcal</span>
+    </div>
+  </div>
+
+  <p class="note">Referência: 1,0–1,5 g/kg combinados de carboidrato + proteína, distribuídos na razão 3:1, consumidos de preferência até ~30 minutos após o treino.</p>
+</div>
+
+<script>
+  const pesoInput = document.getElementById('peso');
+  const gkgInput = document.getElementById('gkg');
+  const gkgVal = document.getElementById('gkg-val');
+  const carboVal = document.getElementById('carbo-val');
+  const protVal = document.getElementById('prot-val');
+  const totalG = document.getElementById('total-g');
+  const totalKcal = document.getElementById('total-kcal');
+
+  function round1(n){ return Math.round(n * 10) / 10; }
+
+  function calcular(){
+    let peso = parseFloat(pesoInput.value);
+    if (isNaN(peso) || peso <= 0) peso = 0;
+    const gkg = parseFloat(gkgInput.value);
+    gkgVal.textContent = gkg.toFixed(2) + ' g/kg';
+
+    const totalGramas = peso * gkg;
+    const carbo = totalGramas * 3 / 4;
+    const prot = totalGramas * 1 / 4;
+    const kcal = (carbo * 4) + (prot * 4);
+
+    carboVal.innerHTML = round1(carbo) + '<span> g</span>';
+    protVal.innerHTML = round1(prot) + '<span> g</span>';
+    totalG.textContent = 'total: ' + round1(totalGramas) + ' g (' + gkg.toFixed(2) + ' g/kg)';
+    totalKcal.textContent = '≈ ' + Math.round(kcal) + ' kcal';
+  }
+
+  pesoInput.addEventListener('input', calcular);
+  gkgInput.addEventListener('input', calcular);
+  calcular();
+</script>
+</body>
+</html>
